@@ -77,10 +77,10 @@
   function next() {
     if (position + 1 < round.length) { position++; renderQuestion(); window.scrollTo({top:0,behavior:'smooth'}); return; }
     const score = answers.reduce((total, answer, index) => total + (answer?.choice === round[index].correctIndex ? 1 : 0), 0);
-    const percentage = Math.round(score / round.length * 100);
+    const percentage = Math.round(score / round.length * 1000) / 10;
     $('progress-bar').style.width = '100%';
     $('score-line').textContent = `${round.length}問中 ${score}問正解 · 正解率 ${percentage}%`;
-    const passed = percentage >= 70;
+    const passed = score / round.length >= 0.7;
     $('pass-result').textContent = passed ? '合格基準の目安（70%以上）に到達！' : '合格基準の目安（70%以上）まで、もう一歩。';
     $('pass-result').className = `pass-result ${passed ? 'pass' : 'retry'}`;
     show(result); window.scrollTo({top:0,behavior:'smooth'});
