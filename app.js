@@ -10,7 +10,6 @@
   $('total-count').textContent = `${questions.length} 問収録`;
   const categoryCounts = categories.map(category => ({category, count: questions.filter(q => q.category === category).length}));
   categorySelect.innerHTML = '<option value="all">すべての分野（' + questions.length + '問）</option>' + categoryCounts.map(item => `<option value="${escapeHtml(item.category)}">${escapeHtml(item.category)}（${item.count}問）</option>`).join('');
-  $('category-summary').innerHTML = categoryCounts.map(item => `<div class="category-count"><span>${escapeHtml(item.category)}</span><strong>${item.count}<small>問</small></strong></div>`).join('');
   renderStudyNotes();
 
   function escapeHtml(value) {
