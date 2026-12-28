@@ -26,6 +26,7 @@
       <label for="category">分野</label>
       <select id="category"></select>
       <button id="start-button" class="button button-primary">クイズを始める <span aria-hidden="true">→</span></button>
+      <button id="study-button" class="button button-secondary">記述対策を見る <span aria-hidden="true">▤</span></button>
       <p class="fine-print">練習用のオリジナル問題です。公式試験の過去問ではありません。</p>
     </section>
 
@@ -39,10 +40,7 @@
       <h2 id="question-text" class="question-text"></h2>
       <form id="answer-form" novalidate>
         <div id="answer-options" class="answer-options"></div>
-        <div id="written-wrap" hidden>
-          <label for="written-answer">あなたの答え</label>
-          <textarea id="written-answer" rows="3" placeholder="答えを入力してください"></textarea>
-        </div>
+        <p id="answer-hint" class="answer-hint" hidden>選択肢を選んでください。</p>
         <button id="submit-button" type="submit" class="button button-primary">回答する <span aria-hidden="true">↗</span></button>
       </form>
       <section id="feedback" class="feedback" hidden aria-live="assertive">
@@ -61,6 +59,16 @@
       <p id="score-line" class="score-line"></p>
       <p class="fine-print">この結果は保存されません。ページを閉じると消えます。</p>
       <button id="restart-button" class="button button-primary">もう一度挑戦 <span aria-hidden="true">↻</span></button>
+    </section>
+
+    <section id="study" class="panel study-panel" hidden aria-labelledby="study-title">
+      <button id="study-back-button" class="text-button study-back">← トップへ戻る</button>
+      <p class="eyebrow">WRITTEN ANSWER PREP</p>
+      <h2 id="study-title">記述対策の要点と模範解答</h2>
+      <p class="study-intro">競技規定を短く説明する練習用のまとめです。実際の出題を予告するものではありません。各項目を開くと、想定問題と回答例を確認できます。</p>
+      <p id="study-count" class="question-count study-count"></p>
+      <div id="study-list" class="study-list"></div>
+      <button id="study-bottom-back-button" class="button button-secondary">トップへ戻る</button>
     </section>
 
     <footer><span>PERFECT試験対策・学習用</span><span>回答履歴は保存しません</span></footer>
