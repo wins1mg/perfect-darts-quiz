@@ -8,7 +8,9 @@
 
   const categories = [...new Set(questions.map(q => q.category))];
   $('total-count').textContent = `${questions.length} 問収録`;
-  categorySelect.innerHTML = '<option value="all">すべての分野</option>' + categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+  const categoryCounts = categories.map(category => ({category, count: questions.filter(q => q.category === category).length}));
+  categorySelect.innerHTML = '<option value="all">すべての分野（' + questions.length + '問）</option>' + categoryCounts.map(item => `<option value="${escapeHtml(item.category)}">${escapeHtml(item.category)}（${item.count}問）</option>`).join('');
+  $('category-summary').innerHTML = categoryCounts.map(item => `<div class="category-count"><span>${escapeHtml(item.category)}</span><strong>${item.count}<small>問</small></strong></div>`).join('');
   renderStudyNotes();
 
   function escapeHtml(value) {
@@ -17,8 +19,13 @@
   function show(section) { [setup, quiz, result, study].forEach(el => el.hidden = el !== section); }
   function start() {
     const chosen = categorySelect.value;
-    round = questions.filter(q => chosen === 'all' || q.category === chosen)
-      .map(q => ({...q})).sort(() => Math.random() - .5);
+    const pool = questions.filter(q => chosen === 'all' || q.category === chosen).map(q => ({...q}));
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    const requested = $('question-count').value;
+    round = requested === 'all' ? pool : pool.slice(0, Math.min(Number(requested), pool.length));
     position = 0; score = 0; show(quiz); renderQuestion(); window.scrollTo({top:0,behavior:'smooth'});
   }
   function renderQuestion() {
